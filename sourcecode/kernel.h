@@ -113,8 +113,16 @@ struct mb_info {
 _Static_assert(__builtin_offsetof(struct mb_info, fb_addr) == 88,  "mb_info layout is wrong");
 _Static_assert(__builtin_offsetof(struct mb_info, fb_bpp)  == 108, "mb_info layout is wrong");
 
-/* ---------- gfx.c (temporary Step 7 version) ---------- */
+/* ---------- gfx.c ---------- */
 bool gfx_init(struct mb_info *mbi);
-void gfx_fill_direct(uint32_t color);
+int  gfx_w(void);
+int  gfx_h(void);
+void gfx_put_pixel(int x, int y, uint32_t color);
+void gfx_fill_rect(int x, int y, int w, int h, uint32_t color);
+void gfx_clear(uint32_t color);
+void gfx_flip(void);
+void gfx_draw_char(int x, int y, char ch, uint32_t color, int scale);
+void gfx_draw_string(int x, int y, const char *s, uint32_t color, int scale);
+void gfx_draw_int(int x, int y, int v, uint32_t color, int scale);
 
 #endif
