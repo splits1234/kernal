@@ -89,4 +89,32 @@ bool key_hit(uint8_t k);            /* true once per fresh key-down */
 void     timer_init(uint32_t hz);
 uint32_t timer_ticks(void);
 
+/* ---------- multiboot info (from GRUB) ---------- */
+struct mb_info {
+    uint32_t flags;
+    uint32_t mem_lower, mem_upper;
+    uint32_t boot_device;
+    uint32_t cmdline;
+    uint32_t mods_count, mods_addr;
+    uint32_t syms[4];
+    uint32_t mmap_length, mmap_addr;
+    uint32_t drives_length, drives_addr;
+    uint32_t config_table;
+    uint32_t boot_loader_name;
+    uint32_t apm_table;
+    uint32_t vbe_control_info, vbe_mode_info;
+    uint16_t vbe_mode, vbe_interface_seg, vbe_interface_off, vbe_interface_len;
+    uint64_t fb_addr;
+    uint32_t fb_pitch, fb_width, fb_height;
+    uint8_t  fb_bpp, fb_type;       /* type 1 = direct RGB */
+    uint8_t  color_info[6];
+} __attribute__((packed));
+
+_Static_assert(__builtin_offsetof(struct mb_info, fb_addr) == 88,  "mb_info layout is wrong");
+_Static_assert(__builtin_offsetof(struct mb_info, fb_bpp)  == 108, "mb_info layout is wrong");
+
+/* ---------- gfx.c (temporary Step 7 version) ---------- */
+bool gfx_init(struct mb_info *mbi);
+void gfx_fill_direct(uint32_t color);
+
 #endif

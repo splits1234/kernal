@@ -1,15 +1,21 @@
 /* boot.s: GRUB hands control here */
-.set ALIGN,    1<<0             /* align loaded modules on page boundaries */
-.set MEMINFO,  1<<1             /* ask GRUB for memory info */
-.set FLAGS,    ALIGN | MEMINFO
+.set ALIGN,    1<<0
+.set MEMINFO,  1<<1
+.set VIDEO,    1<<2             /* request a video mode */
+.set FLAGS,    ALIGN | MEMINFO | VIDEO
 .set MAGIC,    0x1BADB002
 .set CHECKSUM, -(MAGIC + FLAGS)
 
-.section .multiboot
+.section .multiboot, "a"
 .align 4
 .long MAGIC
 .long FLAGS
 .long CHECKSUM
+.long 0, 0, 0, 0, 0             /* header_addr, load_addr, load_end, bss_end, entry (unused) */
+.long 0                         /* mode_type: 0 = linear graphics */
+.long 800                       /* width  */
+.long 600                       /* height */
+.long 32                        /* depth  */
 
 .section .bss
 .align 16
