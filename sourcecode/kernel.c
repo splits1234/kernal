@@ -4,11 +4,25 @@ void kernel_main(uint32_t magic, uint32_t mbi) {
     (void)magic;
     (void)mbi;
 
-    volatile uint16_t *vga = (volatile uint16_t *)0xB8000;
-    const char *msg = "Hello from my OS!";
+    serial_init();
+    term_clear();
 
-    for (int i = 0; msg[i]; i++)
-        vga[i] = (uint16_t)msg[i] | (0x0F << 8);   /* white on black */
+    print("GDT... "); gdt_init();   print("ok\n");
+    print("PIC... "); pic_remap();  print("ok\n");
+    print("IDT... "); idt_init();   print("ok\n");
 
-    for (;;) __asm__ volatile ("cli; hlt");
+    kb_init();                                  /* install IRQ1 handler + unmask it */
+    timer_init(60);
+    __asm__ volatile ("sti");
+
+    uint32_t last = 0;
+    for (;;) {
+        __asm__ volatile ("hlt");
+        uint32_t t = timer_ticks();
+        if (t != last && t % 60 == 0) {
+            last = t;
+            print_int(t / 60);
+            print(" sec\n");
+        }
+    }  
 }
