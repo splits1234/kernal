@@ -125,4 +125,7 @@ void gfx_draw_char(int x, int y, char ch, uint32_t color, int scale);
 void gfx_draw_string(int x, int y, const char *s, uint32_t color, int scale);
 void gfx_draw_int(int x, int y, int v, uint32_t color, int scale);
 
+/* ---------- game.c ---------- */
+void game_run(void);
+
 #endif
